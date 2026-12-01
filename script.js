@@ -253,13 +253,24 @@ document.addEventListener('contextmenu', (event) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const images = [...track.querySelectorAll('img')];
     const matchImageHeights = () => {
-      images.forEach((img) => { img.style.height = ''; });
-      const heights = images
-        .filter((img) => img.naturalWidth && img.naturalHeight)
-        .map((img) => img.getBoundingClientRect().width * img.naturalHeight / img.naturalWidth);
-      if (!heights.length) return;
-      const height = Math.max(...heights);
-      images.forEach((img) => { img.style.height = Math.round(height) + 'px'; });
+      // The first image establishes the gallery height. Every following image
+      // keeps its native ratio and derives its width from this shared height.
+      // This means portrait artwork becomes narrower, never cropped or stretched.
+      images.forEach((img) => {
+        img.style.height = '';
+        img.style.width = '100%';
+        img.style.flex = '';
+      });
+      const first = images.find((img) => img.naturalWidth && img.naturalHeight);
+      if (!first) return;
+      const referenceWidth = first.getBoundingClientRect().width;
+      const height = referenceWidth * first.naturalHeight / first.naturalWidth;
+      images.forEach((img) => {
+        if (!img.naturalWidth || !img.naturalHeight) return;
+        img.style.height = Math.round(height) + 'px';
+        img.style.width = 'auto';
+        img.style.flex = '0 0 auto';
+      });
     };
     images.forEach((img) => img.addEventListener('load', matchImageHeights, { once: false }));
     if (images.every((img) => img.complete)) matchImageHeights();
