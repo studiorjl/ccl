@@ -45,9 +45,22 @@
 .projects-page>h1{margin-bottom:44px}
 .project-list{padding:0 0 40px;gap:16px}
 .project-list .card-image{aspect-ratio:4/3}
+.project-card{display:block}
+.project-card .card-image{background-size:cover;background-position:center;transition:transform .7s var(--ease),background-color .3s ease}
+.project-card .card-image:before{content:"";position:absolute;inset:0;background-image:var(--card-image);background-size:cover;background-position:center;opacity:0;transform:scale(1.04);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.project-card:hover .card-image:before,.project-card:focus-visible .card-image:before{opacity:1;transform:scale(1)}
+.project-card:hover .card-image:after,.project-card:focus-visible .card-image:after{opacity:.12}
+.project-card .highland-image{--card-image:url('/assets/highland-views-cover.jpg')}
+.project-card .mulgoa-image{--card-image:url('/assets/mulgoa-sanctuary-masterplan-brochure.jpg')}
+.project-card-meta{display:flex;justify-content:space-between;gap:18px;padding-top:0;color:rgba(7,32,51,.62);font-size:11px;line-height:1.45;letter-spacing:.01em}
+.project-card-meta span:last-child{text-align:right}
+@media(max-width:700px){.project-card-meta{padding-bottom:2px}}
+
 .project-detail{padding-top:76px}
 .project-detail-intro{max-width:1000px;margin:0 auto;padding:clamp(72px,12vh,138px) 24px 48px}
 .project-detail-intro h1{font-size:clamp(38px,7vw,76px);font-weight:400;letter-spacing:var(--heading-tracking);margin:0}
+.project-facts{margin:24px 0 0;max-width:680px;color:rgba(7,32,51,.62);font-size:11px;line-height:1.6;letter-spacing:.04em;text-transform:uppercase}
+
 /* The project heading shares its row with an outside link, the way the
    director profile shares its row with LinkedIn. */
 .project-intro-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:clamp(24px,4vw,48px)}
