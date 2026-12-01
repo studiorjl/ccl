@@ -251,6 +251,18 @@ document.addEventListener('contextmenu', (event) => {
     if (!track || !nav || !prev || !next) return;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const images = [...track.querySelectorAll('img')];
+    const matchImageHeights = () => {
+      images.forEach((img) => { img.style.height = ''; });
+      const heights = images
+        .filter((img) => img.naturalWidth && img.naturalHeight)
+        .map((img) => img.getBoundingClientRect().width * img.naturalHeight / img.naturalWidth);
+      if (!heights.length) return;
+      const height = Math.max(...heights);
+      images.forEach((img) => { img.style.height = Math.round(height) + 'px'; });
+    };
+    images.forEach((img) => img.addEventListener('load', matchImageHeights, { once: false }));
+    if (images.every((img) => img.complete)) matchImageHeights();
     const step = () => {
       const first = track.firstElementChild;
       const gap = parseFloat(getComputedStyle(track).columnGap) || 16;
