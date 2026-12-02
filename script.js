@@ -298,3 +298,48 @@ document.addEventListener('contextmenu', (event) => {
     state();
   });
 })();
+
+// Project metadata uses a restrained scramble-in, inspired by MAKR's opening
+// treatment. It is deliberately scoped to location and project type only.
+(() => {
+  const blocks = [...document.querySelectorAll('[data-project-scramble]')];
+  if (!blocks.length) return;
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  blocks.forEach((block) => {
+    const lines = [...block.querySelectorAll('[data-project-line]')];
+    lines.forEach((line) => {
+      const target = line.textContent.trim();
+      line.dataset.projectText = target;
+      line.textContent = reduced ? target : '';
+    });
+
+    const start = () => {
+      block.classList.add('is-typed');
+      if (reduced) return;
+      lines.forEach((line, lineIndex) => {
+        const target = line.dataset.projectText;
+        const delay = 520 + lineIndex * 120;
+        window.setTimeout(() => {
+          const started = performance.now();
+          const duration = 900;
+          const draw = (now) => {
+            const progress = Math.min(1, (now - started) / duration);
+            const settled = Math.floor(progress * (target.length + 1));
+            line.textContent = [...target].map((character, index) => {
+              if (index < settled || character === ' ') return character;
+              return chars[Math.floor(Math.random() * chars.length)];
+            }).join('');
+            if (progress < 1) window.requestAnimationFrame(draw);
+            else line.textContent = target;
+          };
+          window.requestAnimationFrame(draw);
+        }, delay);
+      });
+    };
+
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+    else start();
+  });
+})();

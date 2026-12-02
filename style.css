@@ -63,7 +63,11 @@
 .project-detail{padding-top:76px}
 .project-detail-intro{max-width:1000px;margin:0 auto;padding:calc(clamp(62px,12vh,128px) - 10px) 24px 48px}
 .project-detail-intro h1{font-size:clamp(38px,7vw,76px);font-weight:400;letter-spacing:var(--heading-tracking);margin:0}
-.project-facts{margin:24px 0 0;max-width:680px;color:rgba(7,32,51,.62);font-size:11px;line-height:1.6;letter-spacing:.04em;text-transform:uppercase}
+ .project-facts{margin:24px 0 0;max-width:680px;color:rgba(7,32,51,.62);font-size:11px;line-height:1.6;letter-spacing:.04em;text-transform:none}
+.project-facts [data-project-line]{display:block;min-height:1.6em}
+.reveal-ready .project-facts[data-project-scramble]{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .7s var(--ease)}
+.reveal-ready .project-facts[data-project-scramble].is-typed{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal-ready .project-facts[data-project-scramble]{opacity:1;transform:none;transition:none}}
 
 /* The project heading shares its row with an outside link, the way the
    director profile shares its row with LinkedIn. */
